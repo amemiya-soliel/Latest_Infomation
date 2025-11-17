@@ -1,0 +1,675 @@
+<meta  charset="UTF-8">
+<meta  content="width=device-width, initial-scale=1.0" name="viewport">
+<title>あめみやたいようさん特集</title>
+<link  href="https://fonts.googleapis.com" rel="preconnect">
+<link  crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link  rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&amp;display=swap">
+
+
+<style>
+
+/* ==============================
+   基本設定・リセット
+============================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { width: 100%; margin: 0; padding: 0; }
+
+body {
+  background-color: #d1c4e9;
+  color: #333;
+  font-family: "Hiragino Sans", "Meiryo", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==============================
+   フォント設定
+============================== */
+body {
+  font-family: 'M PLUS Rounded 1c', 'Kosugi Maru', sans-serif;
+  font-weight: 400;
+  background: #fbf7ff;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+}
+
+/* ==============================
+   ヘッダー・ナビゲーション
+============================== */
+header {
+  background: #fff;
+  padding: 0;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(74,44,146,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+nav a {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #532f9a;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(162,130,237,0.10);
+  transition: background 0.22s, transform 0.12s;
+}
+nav a:hover {
+  background: rgba(162,130,237,0.18);
+  transform: translateY(-2px);
+}
+
+/* ==============================
+   iframe
+============================== */
+iframe {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: none;
+}
+
+/* ==============================
+   ヒーローセクション
+============================== */
+.hero {
+  background: linear-gradient(180deg, rgba(232,221,255,0.6), rgba(239,230,255,0.6));
+  padding: 18px 14px;
+  text-align: center;
+  margin: 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(82,45,140,0.04);
+}
+.hero h2 {
+  margin: 8px 0;
+  font-size: 1.6rem;
+  color: #4a2c92;
+  font-weight: 700;
+}
+.hero .hero-line {
+  width: 60%;
+  max-width: 420px;
+  border: none;
+  height: 4px;
+  background: linear-gradient(90deg,#caa8ff,#eecbff);
+  border-radius: 4px;
+  margin: 8px auto 16px;
+}
+.hero img.banner {
+  margin: 6px auto 12px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(82,45,140,0.06);
+}
+.hero p {
+  color: #555;
+  margin: 0 6px 8px;
+  font-size: 1.02rem;
+}
+
+/* ==============================
+   セクション見出し
+============================== */
+section h2 {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 28px 18px 12px;
+  border-left: 6px solid #a084e8;
+  padding-left: 12px;
+  color: #4a2c92;
+  background: transparent;
+  border-radius: 6px;
+}
+
+/* ==============================
+   記事カードレイアウト
+============================== */
+.article-list {
+  max-width: 1200px;
+  margin: 0 auto 6px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+  overflow: hidden;
+}
+.article-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: visible;
+  box-shadow: 0 3px 12px rgba(74,44,146,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.article-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(74,44,146,0.10);
+}
+.article-card img, img.pict {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px 12px 0 0;
+}
+.article-card .content {
+  display: flex;
+  flex-direction: column;
+  row-gap: 8px;
+  padding: 14px;
+  flex: 1;
+}
+.article-card h3 {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-weight: 700;
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: #3a216a;
+}
+.article-card p {
+  margin: 0 0 10px;
+  color: #555;
+  font-size: 0.95rem;
+}
+.article-card .links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.article-card .links a {
+  background: rgba(255,215,192,0.9);
+  font-size: 0.86rem;
+  line-height: 1.2;
+  padding: 6px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #3a216a;
+}
+.article-card .links a:hover { background: #ffd8bf; }
+
+/* カテゴリ色 */
+.article-card.topic { border-top: 6px solid #cdb9ff; }
+.article-card.plan { border-top: 6px solid #f6cfe0; }
+.article-card.person { border-top: 6px solid #ffd6c3; }
+.article-card.ai { border-top: 6px solid #cfe3ff; }
+.article-card.event { border-top: 6px solid #cdefd6; }
+.article-card.game { border-top: 6px solid #fff1c9; }
+.article-card.date { border-top: 6px solid #dfecff; }
+
+/* ==============================
+   Twitter埋め込み
+============================== */
+/* ツイート埋め込みをカード幅いっぱいに */
+blockquote.twitter-tweet { margin: 0 auto !important; display: block; }
+.twitter-tweet { 
+  width: 100% !important; 
+  max-width: 100% !important; 
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  padding-right: 2px;
+}
+
+/* ==============================
+   テーブル（テレビ出演）
+============================== */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 12px 18px;
+  padding-bottom: 8px;
+}
+table.appear {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.appear th, table.appear td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #f0edf0;
+  text-align: left;
+  white-space: nowrap;
+  color: #333;
+}
+table.appear thead th {
+  background: linear-gradient(90deg,#f6f0ff,#fff);
+  color: #3a216a;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+/* ==============================
+   プロフィールカード
+============================== */
+.profile-wrap {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 14px;
+  margin: 0 auto 18px;
+  flex-wrap: wrap;
+}
+.profile-photo img {
+  width: 160px;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
+}
+
+/* ==============================
+   フッター
+============================== */
+footer {
+  background: linear-gradient(180deg,#f3ebff,#efe6ff);
+  padding: 18px;
+  text-align: center;
+  margin-top: 18px;
+  color: #4a2c92;
+}
+footer a {
+  color: #4a2c92;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+/* ==============================
+   共通カード設定
+============================== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+.grid .card {
+  padding: 12px;
+}
+
+/* ==============================
+   TVカード（スマホ表示）
+============================== */
+.tv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.tv-card {
+  margin: 0;
+}
+.tv-card .program {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 4px;
+}
+.tv-card .meta {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ==============================
+   モバイルレスポンシブ
+============================== */
+@media (max-width: 600px) {
+  nav { gap: 8px; padding: 10px; }
+  nav a { padding: 6px 12px; font-size: 0.95rem; }
+  .article-list { grid-template-columns: 1fr; padding: 8px; gap: 12px; }
+  section h2 { margin-left: 12px; margin-right: 12px; }
+
+  .profile-wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .profile-photo img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 12px;
+    display: block;
+  }
+  .profile-text p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  table.appear { font-size: 0.9rem; min-width: 480px; }
+
+  /* スマホではテーブル非表示・カード型表示 */
+  .table-wrap { display: none; }
+  .tv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tv-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .tv-card strong {
+    color: #4a2c92;
+    display: block;
+    margin-bottom: 4px;
+  }
+}
+
+/* ==============================
+   その他
+============================== */
+img, a {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+/* 横スクロール防止 */
+body { 
+  overflow-x: hidden; 
+}
+
+</style>
+
+<header>
+  <nav><span  style="background-color: transparent; font-size: 1.6rem; font-weight: 700; color: rgb(74, 44, 146); font-family: &quot;M PLUS Rounded 1c&quot;, sans-serif;">あめみやたいようさんのあれこれ</span></nav></header><section  class="hero"><img  alt="channels4_banner" src="https://livedoor.blogimg.jp/amemiya_arekore/imgs/8/f/8f1e327b.jpg" class="banner">
+  <p><span  style="font-size: 15.4px;">最新情報のほか、テレビ出演やこれまでの主な実績をまとめてい</span>ます</p>
+  <p><a  href="#latest">NEWS</a>　
+<a  href="#profile">Profile</a>　 <a  href="#works">実績</a>　
+<a  href="#tv">TV出演</a></p></section><section  id="latest">
+  <h2>NEWS</h2>
+
+<div  class="article-list">
+
+<div  class="article-card ai card">
+<div  class="content"><h3><div  style="text-align: center;"><span  style="font-size: 1.12rem;"><span  style="color: rgb(255, 0, 0);">祝！</span><br />カービィのエアライダー<br />おためしライドで17連勝！</span></div></h3>
+<blockquote  class="twitter-tweet"><p  lang="ja" dir="ltr">世界初！！！！！<br />カービィのエアライダーのシティトライアルで脅威の17連勝達成！！！！！<br />48戦中40回1位(勝率83.3%)<br />オンライン体験会の環境では間違いなく世界で一番シティトライアル上手かった自信ある<br />製品版でもこのまま世界一取るぜ！！！！！</p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1990166523143733622?ref_src=twsrc%5Etfw">November 16, 2025</a></blockquote> 
+<div  class="links"><a  href="https://youtu.be/QT-bFUEwBWQ" target="_blank" title="">YouTube【世界初！！！17連勝達成！！！】ガチ勢が世界一目指す【カービィのエアライダー】</a></div>
+      </div>
+    </div>
+
+<div  class="article-card topic card">
+<div  class="content">
+<h3><div  style="text-align: center;">日本eスポーツアワード2025</div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">投票期限は11/15(土)です！</span></div></h3>
+
+<blockquote  class="twitter-tweet"><p  dir="ltr" lang="ja">今年もマインドゲームプレイヤー賞があるみたいなので、良ければ投票してくれたら嬉しいです(^_^)v <a  href="https://t.co/ABgQ8lxt5y">https://t.co/ABgQ8lxt5y</a></p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1976606174339551357?ref_src=twsrc%5Etfw">October 10, 2025</a></blockquote>
+
+ マインドゲームプレイヤー賞2023で初代受賞者となった神。今年もぜひ最優秀賞を獲得してほしいです！<br />
+<div  class="links">
+<a  href="https://lin.ee/b4N8GnH" target="_blank" title="">投票はこちら(LINE)</a>
+</div>
+</div>
+</div>
+
+<div  class="article-card plan card">
+<div  class="content">
+<h3><div  style="text-align: center;"><span  style="color: rgb(255, 0, 0);">祝！</span><br />vsテトリスAI"ほいこ33％"<br />過去最高スコアを更新！</div></h3><img  src="https://livedoor.blogimg.jp/amemiya_arekore/imgs/c/4/c4f05a28.png" width="474" height="260" border="0" alt="gYELtL_4" hspace="5" class="pict">神がまたしても快挙！ただでさえ勝ち越すのが難しいほいこ33％相手になんと50-29で大勝しました！<div  class="links">
+<a  title="" target="_blank" href="https://youtu.be/PInnloxI9Rw">アーカイブはこちら</a>
+</div>
+</div>
+</div>
+
+<div  class="article-card person card">
+ <div  class="content">
+<h3><div  style="text-align: center;"><span><span  style="font-size: 100%;">"10位未満で即終了" </span><br /><span><span  style="color: rgb(255, 0, 0);"><span  style="font-size: 100%;">129連勝(企画継続数)達成！</span><br /><img  class="pict" hspace="5" alt="hqdefault" border="0" height="270" width="480" src="https://livedoor.blogimg.jp/amemiya_arekore/imgs/e/a/eab7a072.jpg"></span></span></span></div><span  style="font-family: &quot;M PLUS Rounded 1c&quot;, &quot;Kosugi Maru&quot;, sans-serif;"><div  style="font-size: 81.25%; text-align: center;"><br /></div><div  style="font-size: 81.25%; color: rgb(51, 51, 51); text-align: center;">神をスナイプできるチャンス！</div><div  style="text-align: center;"><span  style="font-size: 81.25%; font-weight: 400; color: rgb(255, 0, 0);">YouTube</span><span  style="font-size: 81.25%; font-weight: 400; color: rgb(51, 51, 51);">の通知をぜひ</span><span  style="font-size: 81.25%; color: rgb(255, 0, 0);">ON</span><span  style="font-size: 81.25%; font-weight: 400; color: rgb(51, 51, 51);">に！</span><span  style="font-size: 81.25%; font-weight: 400; color: rgb(51, 51, 51);">　<br /></span><span  style="font-weight: 400; color: rgb(51, 51, 51);"><span  style="font-size: 68.75%;">2025/10/3から始まった、神の気分によって不定期で開催される「10位未満で即終了」企画。130試合目で惜しくも11位となり、10/15にいったん終了となりました。コントローラーの暴発などの不安要素もありつつの企画でしたが、さすがの強さを見せてくれました！新記録に向けて現在進行形で挑戦中！</span></span></div></span></h3><div  class="links">
+<a  href="https://amemiya-arekore.blog.jp/archives/10imiman.html" target="_blank" title="">この企画のアーカイブ一覧はこちら</a>
+
+</div>
+</div>
+</div>
+
+<div  class="article-card event card">
+<div  class="content">
+<h3><div  style="text-align: center;"><span  style="color: rgb(255, 0, 0);">祝！偉業達成！</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">2度目のセット勝利！</span></div></h3>
+
+<blockquote  class="twitter-tweet"><p  dir="ltr" lang="ja">世界初！！！！！！！！！！<br />究極AIのTD型ほいこ100%相手に人類初のセットを取りました！！！！！！！！！！！<br />これが世界一のREN技術なんですよにぇ～💪💪💪💪💪 <a  href="https://t.co/NE8DnOmKux">pic.twitter.com/NE8DnOmKux</a></p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1975820196494647429?ref_src=twsrc%5Etfw">October 8, 2025</a></blockquote>またまた神が偉業を達成しました！ぜひその感動と熱気を見てください！　<div  class="links">
+<a  title="" target="_blank" href="https://youtu.be/_TN6i3NQf1U"><span  style="font-size: 68.75%;">【神回】究極AIのTD型ほいこ100％相手に人類初のセットを取った瞬間（ライブ配信アーカイブ）</span></a>
+<a  href="https://www.youtube.com/watch?v=x5e02agq6NI" target="_blank" title="">投稿動画はこちら</a>
+</div>
+</div>
+</div>
+
+<div  class="article-card game card">
+ <div  class="content">
+<h3><div  style="text-align: center;"><span><span  style="font-size: 1.12rem;">無限4列RENゲーム </span><br /><span  style="font-size: 1.12rem; color: rgb(255, 0, 0);">1013REN達成！</span><br /></span></div></h3>
+<iframe  height="532" width="946" src="https://www.youtube.com/embed/caqmVu_saiA" allowfullscreen="" frameborder="0" style="vertical-align:top;" allowfullscreen></iframe><div  style="text-align: center;">配信2回目で1000REN超え！</div><div  style="text-align: center;">さすがです✨</div><div  style="text-align: center;">神のRENの繋ぎ方をぜひご覧下さい</div></div>
+</div>
+
+<div  class="article-card ai card">
+<div  class="content"><h3><div  style="text-align: center;"><span  style="font-size: 1.12rem;">TGS2025<br />Red Bull Tetris 出演！</span></div></h3>
+<blockquote  class="twitter-tweet"><p  dir="ltr" lang="ja">こちらに出演します！！！<br />東京ゲームショウ <br />9月28日(日) 12時〜 <a  href="https://t.co/F0PbtM1qMk">https://t.co/F0PbtM1qMk</a> <a  href="https://t.co/LWohcFu3aq">pic.twitter.com/LWohcFu3aq</a></p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1968649437384745029?ref_src=twsrc%5Etfw">September 18, 2025</a></blockquote> 
+<div  class="links"><a  href="https://youtu.be/gWnAYJYHyYo" target="_blank" title="">YouTube配信</a><a  title="" target="_blank" href="https://www.redbull.com/jp-ja/events/red-bull-at-tokyo-game-show/red-bull-creator-club?linkId=861566519">配信スケジュール</a></div>
+      </div>
+    </div>
+
+<div  class="article-card topic card">
+  <div  class="content">
+    <h3>
+      <div  style="text-align: center;"><span  style="font-size: 1.12rem; color: rgb(255, 0, 0);">祝！</span></div>
+      <div  style="text-align: center;"><span  style="font-size: 1.12rem;">TD環境下で591連勝！</span></div>
+    </h3>
+    <blockquote  class="twitter-tweet"><p  dir="ltr" lang="ja">連勝企画の記録は591連勝でした！！！<br />TD環境の3先連勝数で世界記録達成です！！！！！<br />今後これを超えるのは相当ムズいと思う</p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1970024123750658053?ref_src=twsrc%5Etfw">September 22, 2025</a></blockquote> <span  style="font-size: 81.25%;">神の連勝をストップしたのは"しょうがく5ねんせい"さん。7回目のスナイプでした（それまでの戦績：3-0が2回、3-1が4回）</span>開幕のミスが許されない今の環境で、3本先に取られたら負けというシビアなルールの下、591回も勝ち続けたのは本当に驚きです！<br /><div  class="links">
+      <a  href="https://youtu.be/KnV3heYjOck" target="_blank">TD環境世界記録591連勝達成！！！</a>
+    </div>
+  </div>
+</div>
+
+    <div  class="article-card plan card">
+      <div  class="content">
+        <h3><div  style="text-align: center;"><span  style="font-size: 1.12rem; color: rgb(255, 0, 0);">祝！</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">Red Bull Tetrisのアンバサダー</span></div></h3>
+        <blockquote  class="twitter-tweet"><p  lang="ja" dir="ltr">改めて、Red Bull Tetrisのアンバサダーになりました！みなさん良かったらRed Bull Tetrisプレイしてみて下さい！！<a  href="https://t.co/jclOxkgJha">https://t.co/jclOxkgJha</a></p>— あめみや たいよう (@inazuma0217tai1)&nbsp;<a  href="https://twitter.com/inazuma0217tai1/status/1960241002155032916?ref_src=twsrc%5Etfw">August 26, 2025</a></blockquote>
+        <div  class="links"><a  href="https://prtimes.jp/main/html/rd/p/000000355.000038980.html" target="_blank" title="">Red Bull×バーガーキングコラボも開催</a></div>
+      </div>
+    </div>
+
+    <div  class="article-card person card">
+      <div  class="content">
+        <h3><div  style="text-align: center;"><span  style="font-size: 1.12rem; color: rgb(255, 0, 0);">祝！</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">KANGOL REWARD</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">コラボグッズ発売！</span></div></h3>
+        <blockquote  class="twitter-tweet"><p  lang="ja" dir="ltr">本日17時より受注開始いたしましたあめみやたいようさんコラボ商品撮影メイキング動画を解禁しました!!商品ページよりフルバージョンをコラボ商品と合わせてぜひチェックしてみてください！&nbsp;<a  href="https://t.co/9V443x0HY9">https://t.co/9V443x0HY9</a></p>— KANGOL REWARD Official (@KANGOLREWARD)&nbsp;<a  href="https://twitter.com/KANGOLREWARD/status/1960631643628048522?ref_src=twsrc%5Etfw">August 27, 2025</a></blockquote>
+      </div>
+    </div>
+
+    <div  class="article-card event card">
+      <div  class="content">
+        <h3><div  style="text-align: center;"><span><span  style="font-size: 81.25%;">テトリスの神・あめみやたいよう</span><br /></span><span  style="font-size: 1.12rem;">記事は豪華二本立て！</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">ぜひご覧ください</span></div></h3>
+        <blockquote  class="twitter-tweet"><p  dir="ltr" lang="ja">RedBullさんからテトリスの取材を受けました！！<br />是非ご欄下さい！！！ <a  href="https://t.co/BmQw5K1H1K">https://t.co/BmQw5K1H1K</a></p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1959875305830817975?ref_src=twsrc%5Etfw">August 25, 2025</a></blockquote>
+        <br />
+        <div  class="links">
+          <a  href="https://www.redbull.com/jp-ja/red-bull-tetris-amemiya-interview" target="_blank">記事はこちら</a>
+        </div>
+      </div>
+    </div>
+
+    <div  class="article-card game card">
+      <div  class="content">
+        <h3><div  style="text-align: center;"><span  style="font-size: 1.12rem;"><span  style="color: rgb(255, 0, 0);">祝！</span><br />遊戯王マスターデュエル</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">銀アイコン獲得！</span></div></h3>
+        <blockquote  class="twitter-tweet"><p  lang="ja" dir="ltr">シンクロカップ39位！！<br />これで2つ目の銀アイコン！！！<br />どちらもオリジナルデッキで銀取れたので素直に嬉しい(^o^) <a  href="https://t.co/PXky3sBkxP">pic.twitter.com/PXky3sBkxP</a></p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1958073888472199305?ref_src=twsrc%5Etfw">August 20, 2025</a></blockquote>
+      </div>
+    </div>
+
+    <div  class="article-card ai card">
+      <div  class="content">
+        <h3><div  style="text-align: center;"><span  style="font-size: 1.12rem;"><span  style="color: rgb(255, 0, 0);">祝！</span><br />テトリスAI"ほいこ50％"</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">勝利！</span></div></h3>
+        <blockquote  style="word-spacing: 0px;" class="twitter-tweet"><p  lang="ja" dir="ltr">ついについについに！！！！！世界初！！！！！究極AIの50%ほいこ相手に50先で50-48で勝ったぁぁぁぁぁぁぁぁぁ！！！！！！！！！！勝ち越すのが不可能と言われてたけど、不可能を可能にしたぜ！！！！！これが世界一のREN技術💪💪💪💪💪&nbsp;<a  href="https://t.co/dfMf8c383u">pic.twitter.com/dfMf8c383u</a></p>— あめみや たいよう (@inazuma0217tai1)&nbsp;<a  href="https://twitter.com/inazuma0217tai1/status/1937519674146877912?ref_src=twsrc%5Etfw">June 24, 2025</a></blockquote>
+        <div  class="links"><a  title="" target="_blank" href="https://youtu.be/6Jqz3oQc_zw"><span  style="font-size: 68.75%;">【過去一の神回！！！！！】究極AIのほいこ50%相手に50先で勝ち越した瞬間！！！</span></a>
+<a  title="" target="_blank" href="https://youtu.be/F8TunX0JukQ">動画はこちら</a>
+<a  href="https://amemiya-arekore.blog.jp/hoiko50-1" target="_blank" title="">記事はこちら</a></div>
+      </div>
+    </div>
+
+    <div  class="article-card topic card">
+      <div  class="content">
+        <h3><div  style="text-align: center;"><span  style="font-size: 1.12rem;"><span  style="color: rgb(255, 0, 0);">祝！</span><br />テトリスAI"Cold Clear50％"</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">勝利！</span></div></h3>
+        <blockquote  class="twitter-tweet"><p  lang="ja" dir="ltr">ついについについに！！！！！50%ColdClear相手に人類初の50先で勝ち越し達成しました！！！！！！！！！<br />これが世界一のREN技術💪💪💪 <a  href="https://t.co/7UAWE3eXkD">pic.twitter.com/7UAWE3eXkD</a></p>— あめみや たいよう (@inazuma0217tai1) <a  href="https://twitter.com/inazuma0217tai1/status/1929195745946558911?ref_src=twsrc%5Etfw">June 1, 2025</a></blockquote>
+        <div  class="links"><a  href="https://youtu.be/zXOkiX4Uhcw" target="_blank" title=""><span  style="font-size: 68.75%;">【神回！！！人類初の勝利達成！！！】<br />元祖最強AIの50%ColdClearに50先で勝ち越した瞬間</span></a>
+<a  title="" target="_blank" href="https://youtu.be/nxL9-zqTmyY">動画はこちら</a></div>
+      </div>
+    </div>
+
+    <div  class="article-card plan card">
+      <div  class="content">
+        <h3><div  style="text-align: center;"><span  style="font-size: 1.12rem;">あめみやたいようさんの</span></div><div  style="text-align: center;"><span  style="font-size: 1.12rem;">動画一覧を作りました！</span></div></h3>
+        <h3><iframe  loading="lazy" src="https://richlink.blogsys.jp/embed/b3f973c6-ff98-346d-8253-c5007374c20e" style="height: 120px; width: 580px; max-width: 100%; vertical-align:top;" scrolling="no" frameborder="0"></iframe>
+<br /></h3>
+        <p  style="text-align: left;">あめみやたいようさんの動画を日付別・キーワード別にカテゴリ分けしました。キーワード検索も可能。特集カテゴリもあるのでぜひ見てみてください！<br /><br />※ご本人に許可をいただいています</p>
+      </div>
+    </div>
+
+
+  </div><!-- /.article-list -->
+</section>
+
+<!-- ===== プロフィール ===== -->
+<!-- 置き換え用：プロフィール（クリーン版） -->
+<section  aria-labelledby="profile-title" id="profile">
+  <h2  id="profile-title">プロフィール</h2>
+
+  <div  class="card profile-wrap">
+    <div  class="profile-photo">
+      <img  loading="lazy" alt="（YouTuber名）プロフィール" src="https://livedoor.blogimg.jp/amemiya_arekore/imgs/1/f/1f891002-s.jpg"></div><div  class="profile-text">
+      <p  class="meta"></p><div  style="text-align: center;"><b><span  style="font-size: 125%;">ぷよぷよプロゲーマー</span></b></div><div  style="text-align: center;"><b><span  style="font-size: 125%;">公式公認【テトリスの神】</span></b></div><br />
+      <p  class="desc"></p><div  style="text-align: left;">・2023年 ぷよテト世界大会2連覇</div><div  style="text-align: left;">・「RedBull5G」ぷよテト4連覇</div><div  style="text-align: left;">・フジテレビ「いいすぽ！」ぷよテト4連覇</div><div  style="text-align: left;">・最優秀マインドゲームプレイヤー賞 受賞</div><div  style="text-align: left;">・2024年 世界初！テトリス最強AIにセット勝利<br />・2025年 世界初！テトリス最強AI(横移動速度50％)に50先勝利<br />・2025年 遊戯王マスターデュエル 銀アイコン獲得</div><div  style="text-align: left;">YouTubeでほぼ毎日配信。その他、イベントやテレビ出演多数。</div><br />
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== 実績 ===== -->
+<section  style="text-align: start; margin-bottom: 24px; padding: 12px;" aria-labelledby="works-title" id="works">
+  <h2  id="works-title">過去の主な実績</h2>
+
+  <div  style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; max-width: 1200px; margin: 0 auto; padding: 12px;" class="grid">
+    <div  class="card"><strong><a  title="" target="_blank" href="https://www.youtube.com/@inazuma0217tai1">YouTube</a>活動</strong><div  style="font-size: 0.95rem; color: rgb(139, 134, 129);" class="meta">YouTube登録者数23万人達成（2025年）</div></div>
+    <div  class="card"><strong>受賞歴</strong><div  style="font-size: 0.95rem; color: rgb(139, 134, 129);" class="meta">最優秀マインドゲームプレイヤー賞受賞（日本eスポーツアワード2023）</div></div>
+    <div  class="card"><b>テレビ出演</b><span><b>&nbsp;/ コラボ</b></span><div  style="color: rgb(139, 134, 129); font-size: 0.95rem;" class="meta">テレビやイベントで特別ゲストとして出演するなど、複数の芸能人や有名配信者と共演</div></div>
+    <div  class="card"><strong>Nintendo公式チャンネル出演・</strong><strong  style="background-color: rgb(251, 247, 255); display: inline !important;">CMデモプレイ出演</strong><div  style="font-size: 0.95rem; color: rgb(139, 134, 129);" class="meta">Youtubeチャンネル・テレビCMで、Tetris99を実演</div></div>
+    <div  class="card"><b>ゲーム制作参加</b><div  style="font-size: 0.95rem; color: rgb(139, 134, 129);" class="meta">TGM4テストプレイ・ぷよぷよテトリス2のバランス調整など、制作協力(スタッフ参加)</div></div>
+    <div  class="card"><strong><a  title="" target="_blank" href="https://amemiya-arekore.blog.jp/archives/TournamentsWon.html">優勝歴</a> / 世界記録</strong><div  style="font-size: 0.95rem; color: rgb(139, 134, 129);" class="meta">「RedBull5G」パズルジャンル4連覇等、数々の優勝や記録を樹立</div></div>
+  </div>
+</section>
+
+<!-- ===== テレビ出演 ===== -->
+<!-- ===== テレビ出演 ===== -->
+<section  style="text-align: start; margin-bottom: 24px; padding: 12px;" aria-labelledby="tv-title" id="tv">
+  <h2  id="tv-title">主なテレビ出演情報</h2>
+
+  <!-- 外枠に card を付けない -->
+  <div  style="max-width: 1200px; margin: 0 auto; padding: 12px;">
+    <div  class="table-wrap">
+      <table  class="appear" role="table" aria-label="テレビ出演">
+        <thead>
+          <tr>
+            <th  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240); text-align: left; background: transparent; width: 130px;">日付</th>
+            <th  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240); text-align: left; background: transparent;">番組</th>
+            <th  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240); text-align: left; background: transparent;">放送局</th>
+          </tr>
+        </thead>
+        
+          <tbody><tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2025-05-30</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">チャンハウス</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">フジテレビ</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2025-04-05</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">日本一スゴい人！衝撃映像GP</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">フジテレビ</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2024-02-16</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">ラヴィット！</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">TBSテレビ / 生放送</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2023-12-24</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">家、ついて行ってイイですか？</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">テレビ東京</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2023-11-21</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">イキスギさんについてった</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">TBSテレビ</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2023-02-15</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">ぽかぽか</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">フジテレビ</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2022-03-09</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">家、ついて行ってイイですか？</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">テレビ東京</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2021-12-27</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">テレビゲーム総選挙</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">テレビ朝日</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2020-12-07</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">沼にハマってきいてみた</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">NHK</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2020-11-28</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">KinKi Kidsのブンブブーン</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">フジテレビ</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2019-04-08</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">沼にハマってきいてみた</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">NHK</td></tr>
+          <tr><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">2018-12-09</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">有吉ぃぃeeeee!</td><td  style="padding: 12px; border-bottom: 1px solid rgb(244, 242, 240);">テレビ東京</td></tr>
+        
+      </tbody></table>
+    </div>
+
+    <!-- スマホ用 番組ごとのカード -->
+    <div  class="tv-list">
+      <div  class="card tv-card"><div  class="program">チャンハウス</div><div  class="meta">2025-05-30｜フジテレビ</div></div>
+      <div  class="card tv-card"><div  class="program">日本一スゴい人！衝撃映像GP</div><div  class="meta">2025-04-05｜フジテレビ</div></div>
+      <div  class="card tv-card"><div  class="program">ラヴィット！</div><div  class="meta">2024-02-16｜TBSテレビ / 生放送</div></div>
+      <div  class="card tv-card"><div  class="program">家、ついて行ってイイですか？</div><div  class="meta">2023-12-24｜テレビ東京</div></div>
+      <div  class="card tv-card"><div  class="program">イキスギさんについてった</div><div  class="meta">2023-11-21｜TBSテレビ</div></div>
+      <div  class="card tv-card"><div  class="program">ぽかぽか</div><div  class="meta">2023-02-15｜フジテレビ</div></div>
+      <div  class="card tv-card"><div  class="program">家、ついて行ってイイですか？</div><div  class="meta">2022-03-09｜テレビ東京</div></div>
+      <div  class="card tv-card"><div  class="program">テレビゲーム総選挙</div><div  class="meta">2021-12-27｜テレビ朝日</div></div>
+      <div  class="card tv-card"><div  class="program">沼にハマってきいてみた</div><div  class="meta">2020-12-07｜NHK</div></div>
+      <div  class="card tv-card"><div  class="program">KinKi Kidsのブンブブーン</div><div  class="meta">2020-11-28｜フジテレビ</div></div>
+      <div  class="card tv-card"><div  class="program">沼にハマってきいてみた</div><div  class="meta">2019-04-08｜NHK</div></div>
+      <div  class="card tv-card"><div  class="program">有吉ぃぃeeeee!</div><div  class="meta">2018-12-09｜テレビ東京</div></div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2025 あめみやたいようさん特集ブログ</p>
+  <div  class="sns-buttons">
+    <a  href="https://www.youtube.com/@inazuma0217tai1" target="_blank" title="">あめみやたいようさんのYouTube</a>
+    &nbsp;<a  title="" target="_blank" href="https://x.com/inazuma0217tai1">神のX</a></div>
+</footer>
+
+<!-- Twitter widgets.js の遅延読み込みスクリプト -->
+<script>
+(function() {
+  var firstTweet = document.querySelector('blockquote.twitter-tweet');
+  if (!firstTweet) return;
+  
+  function loadTwitterWidgets() {
+    if (document.getElementById('twitter-wjs')) return;
+    var script = document.createElement('script');
+    script.id = 'twitter-wjs';
+    script.async = true;
+    script.src = 'https://platform.twitter.com/widgets.js';
+    script.charset = 'utf-8';
+    document.body.appendChild(script);
+  }
+  
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          loadTwitterWidgets();
+          observer.disconnect();
+        }
+      });
+    }, { rootMargin: '200px' });
+    observer.observe(firstTweet);
+  } else {
+    loadTwitterWidgets();
+  }
+})();
+</script>
